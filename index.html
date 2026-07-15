@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRISHIMITRA | Intelligent Spice Farming OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div class="brand-copy">
+          <strong>KRISHIMITRA</strong>
+          <span>AI farming intelligence</span>
+        </div>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+          <span class="material-symbols-outlined">menu_open</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-item active" data-view="dashboard"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="advisory"><span class="material-symbols-outlined">nutrition</span><span>Plantation Advisory</span></button>
+        <button class="nav-item" data-view="weather"><span class="material-symbols-outlined">cloud</span><span>Weather</span></button>
+        <button class="nav-item" data-view="flood"><span class="material-symbols-outlined">flood</span><span>Flood Alerts</span></button>
+        <button class="nav-item" data-view="risk"><span class="material-symbols-outlined">warning</span><span>Farm Risk</span></button>
+        <button class="nav-item" data-view="wildlife"><span class="material-symbols-outlined">pets</span><span>Wildlife Detection</span></button>
+        <button class="nav-item" data-view="schemes"><span class="material-symbols-outlined">verified_user</span><span>Government Schemes</span></button>
+        <button class="nav-item" data-view="equipment"><span class="material-symbols-outlined">precision_manufacturing</span><span>Equipment Rental</span></button>
+        <button class="nav-item" data-view="forum"><span class="material-symbols-outlined">forum</span><span>Community Forum</span></button>
+        <button class="nav-item" data-view="news"><span class="material-symbols-outlined">newspaper</span><span>Agriculture News</span></button>
+        <button class="nav-item" data-view="profile"><span class="material-symbols-outlined">person</span><span>Farmer Profile</span></button>
+        <button class="nav-item" data-view="notifications"><span class="material-symbols-outlined">notifications</span><span>Notifications</span></button>
+        <button class="nav-item" data-view="settings"><span class="material-symbols-outlined">settings</span><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <div class="mini-card-label">Farm operating status</div>
+          <div class="mini-card-value">Protected</div>
+          <div class="mini-card-sub">23 sensors online</div>
+        </div>
+        <button class="logout-btn"><span class="material-symbols-outlined">logout</span>Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-nav-btn" id="mobileNavBtn" aria-label="Toggle navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="breadcrumb">
+            <span>Spice Farm Command Center</span>
+            <span class="dot"></span>
+            <span id="currentViewLabel">Dashboard</span>
+          </div>
+          <div class="search-wrap">
+            <span class="material-symbols-outlined">search</span>
+            <input type="search" placeholder="Search crops, advisories, weather, schemes..." />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill"><span class="material-symbols-outlined">my_location</span><span>Wayanad, Kerala</span></div>
+          <div class="status-pill"><span class="material-symbols-outlined">partly_cloudy_day</span><span>27°C Rain likely</span></div>
+          <button class="icon-btn" id="langBtn" aria-label="Language selector"><span class="material-symbols-outlined">translate</span></button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><span class="material-symbols-outlined">dark_mode</span></button>
+          <button class="icon-btn" id="notifBell" aria-label="Notifications"><span class="material-symbols-outlined">notifications_active</span><span class="badge">7</span></button>
+          <div class="avatar">KS</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero view active" data-view-panel="dashboard">
+          <div class="hero-copy">
+            <p class="eyebrow">Good Morning, Farmer</p>
+            <h1>AI-driven decisions for every acre, every day.</h1>
+            <p class="hero-text">Monitor spice plantations, automate risk alerts, request recommendations, and manage equipment from one enterprise-grade command center.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-action="open-chat"><span class="material-symbols-outlined">chat</span>Ask AI Assistant</button>
+              <button class="secondary-btn" data-action="generate-report"><span class="material-symbols-outlined">description</span>Generate Farm Report</button>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="score-card">
+              <div class="score-ring">
+                <svg viewBox="0 0 120 120" class="radial">
+                  <circle cx="60" cy="60" r="48"></circle>
+                  <circle cx="60" cy="60" r="48" class="progress"></circle>
+                </svg>
+                <div class="ring-value"><strong>84</strong><span>Health Score</span></div>
+              </div>
+            </div>
+            <div class="quick-weather">
+              <div>
+                <span>Temperature</span>
+                <strong>27.4°C</strong>
+              </div>
+              <div>
+                <span>Humidity</span>
+                <strong>78%</strong>
+              </div>
+              <div>
+                <span>Rain Probability</span>
+                <strong>68%</strong>
+              </div>
+              <div>
+                <span>Wind Speed</span>
+                <strong>14 km/h</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <button class="metric-card" data-view-target="advisory"><span>Crops Managed</span><strong>12</strong><small>Rubber, Pepper, Coffee, Tea</small></button>
+          <button class="metric-card" data-view-target="weather"><span>Weather Alerts</span><strong>4</strong><small>2 severe, 2 advisory</small></button>
+          <button class="metric-card" data-view-target="flood"><span>Flood Risk</span><strong>High</strong><small>Monsoon peak expected</small></button>
+          <button class="metric-card" data-view-target="risk"><span>Farm Risk Score</span><strong>63/100</strong><small>Moderate with weather exposure</small></button>
+          <button class="metric-card" data-view-target="equipment"><span>Active Rentals</span><strong>5</strong><small>Sprayer, drone, tiller, pump</small></button>
+          <button class="metric-card" data-view-target="schemes"><span>Eligible Schemes</span><strong>8</strong><small>Subsidy, insurance, irrigation</small></button>
+          <button class="metric-card" data-view-target="wildlife"><span>Wildlife Alerts</span><strong>2</strong><small>Elephant movement nearby</small></button>
+        </section>
+
+        <section class="view active" data-view-panel="dashboard">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>Live plantation intelligence</h2>
+            </div>
+            <div class="legend">
+              <span><i class="dot green"></i>Healthy</span>
+              <span><i class="dot amber"></i>Watch</span>
+              <span><i class="dot red"></i>Critical</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel map-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Interactive farm map</h3>
+                  <p>Plantation markers, nearby stations, flood zones, and wildlife routes.</p>
+                </div>
+                <button class="text-btn" data-action="focus-map">Zoom layer</button>
+              </div>
+              <div class="farm-map">
+                <div class="map-layers"></div>
+                <div class="map-pin pin-farm"></div>
+                <div class="map-pin pin-weather"></div>
+                <div class="map-pin pin-flood"></div>
+                <div class="map-pin pin-wildlife"></div>
+                <div class="map-legend">
+                  <span><i></i>Farm blocks</span>
+                  <span><i></i>Weather stations</span>
+                  <span><i></i>Flood corridor</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel recommendations-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>AI recommendations</h3>
+                  <p>Prioritized actions based on weather, soil, pests, and market conditions.</p>
+                </div>
+                <button class="text-btn" data-action="open-chat">Ask follow-up</button>
+              </div>
+              <div class="recommendation-list">
+                <div class="rec-card high">
+                  <div class="rec-head"><strong>Water Pepper Plantation Today</strong><span class="badge danger">High</span></div>
+                  <p>Soil moisture in Plot C has dropped below the target threshold. Irrigate before 4 PM.</p>
+                  <div class="rec-actions">
+                    <button>View Details</button><button>Dismiss</button><button class="accent">Accept</button>
+                  </div>
+                </div>
+                <div class="rec-card medium">
+                  <div class="rec-head"><strong>Heavy Rain Expected Tomorrow</strong><span class="badge warn">Medium</span></div>
+                  <p>Rain accumulation may exceed 38 mm. Delay fertilizer spread and secure drains.</p>
+                  <div class="rec-actions">
+                    <button>View Details</button><button>Dismiss</button><button class="accent">Accept</button>
+                  </div>
+                </div>
+                <div class="rec-card low">
+                  <div class="rec-head"><strong>Apply Fertilizer in Coffee Plot</strong><span class="badge success">Low</span></div>
+                  <p>Nutrient model suggests a balanced micro-dose to improve flowering across 2.3 acres.</p>
+                  <div class="rec-actions">
+                    <button>View Details</button><button>Dismiss</button><button class="accent">Accept</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel tasks-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Upcoming tasks</h3>
+                  <p>Calendar-linked reminders for harvest, irrigation, and bookings.</p>
+                </div>
+                <button class="text-btn">Open calendar</button>
+              </div>
+              <div class="task-stack">
+                <div class="task-item">
+                  <span class="task-date">Jul 16</span>
+                  <div>
+                    <strong>Irrigation window</strong>
+                    <p>Watering scheduled for pepper and cardamom blocks.</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <span class="task-date">Jul 17</span>
+                  <div>
+                    <strong>Fertilizer application</strong>
+                    <p>Apply in coffee plot after the morning dew clears.</p>
+                  </div>
+                </div>
+                <div class="task-item">
+                  <span class="task-date">Jul 18</span>
+                  <div>
+                    <strong>Equipment booking</strong>
+                    <p>Reserve sprayer and drone for scouting pass.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel analytics-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Analytics</h3>
+                  <p>Rainfall, yield, disease, and profit trend views.</p>
+                </div>
+                <div class="tabs">
+                  <button class="tab active">Rainfall</button>
+                  <button class="tab">Yield</button>
+                  <button class="tab">Disease</button>
+                  <button class="tab">Profit</button>
+                </div>
+              </div>
+              <div class="chart-grid">
+                <svg class="chart chart-line" id="rainChart" viewBox="0 0 320 160" aria-label="Rainfall trend chart"></svg>
+                <svg class="chart chart-line" id="yieldChart" viewBox="0 0 320 160" aria-label="Yield trend chart"></svg>
+                <svg class="chart chart-bar" id="diseaseChart" viewBox="0 0 320 160" aria-label="Disease trend chart"></svg>
+                <svg class="chart chart-area" id="profitChart" viewBox="0 0 320 160" aria-label="Profit trend chart"></svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="advisory">
+          <div class="module-layout three-col">
+            <aside class="panel side-panel">
+              <h3>Crop selector</h3>
+              <div class="stack-form">
+                <label>Search crop<input type="text" value="Pepper" /></label>
+                <label>Growth stage<select><option>Vegetative</option><option>Flowering</option><option>Fruit set</option></select></label>
+                <label>Location<select><option>Wayanad</option><option>Idukki</option><option>Coorg</option></select></label>
+                <label>Farm size<input type="text" value="12.4 acres" /></label>
+              </div>
+            </aside>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>AI recommendations</h3>
+                  <p>Scientific, explainable guidance for each crop and field state.</p>
+                </div>
+                <button class="text-btn" data-action="generate-report">Download PDF</button>
+              </div>
+              <div class="advice-list">
+                <div class="advice-card">
+                  <div class="advice-top"><strong>Watering Advice</strong><span class="badge success">0.91 confidence</span></div>
+                  <p>Moisture deficit is trending upward. Apply a 25 minute drip cycle before sunrise.</p>
+                  <div class="advice-meta">Reasoning: canopy stress indicators rising • Benefits: stabilize leaf turgor and reduce blossom drop</div>
+                  <div class="rec-actions"><button>View Details</button><button>Mark Complete</button><button class="accent">Ask AI</button></div>
+                </div>
+                <div class="advice-card">
+                  <div class="advice-top"><strong>Pest Control</strong><span class="badge warn">0.86 confidence</span></div>
+                  <p>Early sign of mealybug clusters detected on inspection images from Plot B.</p>
+                  <div class="advice-meta">Reference: IPM best practice • Recommended action: release biological control and spot treatment</div>
+                  <div class="rec-actions"><button>View Details</button><button>Mark Complete</button><button class="accent">Ask AI</button></div>
+                </div>
+                <div class="advice-card">
+                  <div class="advice-top"><strong>Harvest Recommendation</strong><span class="badge success">0.94 confidence</span></div>
+                  <p>Cardamom pods in the south block are reaching optimum maturity. Harvest in the next 4 days.</p>
+                  <div class="advice-meta">Expected benefit: better grade quality and reduced post-rain loss</div>
+                  <div class="rec-actions"><button>View Details</button><button>Mark Complete</button><button class="accent">Ask AI</button></div>
+                </div>
+              </div>
+            </article>
+
+            <aside class="panel side-panel">
+              <h3>Current crop health</h3>
+              <div class="crop-health">
+                <div class="health-badge">84% stable</div>
+                <div class="mini-stat"><span>Disease probability</span><strong>12%</strong></div>
+                <div class="mini-stat"><span>Soil moisture</span><strong>71%</strong></div>
+                <div class="mini-stat"><span>Temperature</span><strong>27.4°C</strong></div>
+                <div class="mini-stat"><span>Humidity</span><strong>78%</strong></div>
+                <div class="mini-stat"><span>Risk level</span><strong>Moderate</strong></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="weather">
+          <div class="module-layout weather-layout">
+            <article class="panel weather-hero">
+              <div>
+                <p class="eyebrow">Current Weather</p>
+                <h2>Partly cloudy with likely evening rain</h2>
+                <p>Humidity remains high; avoid pesticide spraying after 4 PM.</p>
+              </div>
+              <div class="weather-kpi">
+                <div><strong>27°C</strong><span>Feels like 30°C</span></div>
+                <div><strong>78%</strong><span>Humidity</span></div>
+                <div><strong>1011 hPa</strong><span>Pressure</span></div>
+                <div><strong>9 km</strong><span>Visibility</span></div>
+                <div><strong>7.1</strong><span>UV Index</span></div>
+                <div><strong>68%</strong><span>Rain probability</span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h3>7-day forecast</h3><p>Weather conditions across the plantation corridor.</p></div><button class="text-btn">Share</button></div>
+              <div class="forecast-strip" id="forecastStrip"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h3>Wind, rain, and temperature trends</h3><p>Forecast signals help determine irrigation and harvest timing.</p></div><button class="text-btn">Download Report</button></div>
+              <div class="chart-grid weather-charts">
+                <svg class="chart chart-line" id="windChart" viewBox="0 0 320 160"></svg>
+                <svg class="chart chart-area" id="rainGraph" viewBox="0 0 320 160"></svg>
+                <svg class="chart chart-line" id="tempGraph" viewBox="0 0 320 160"></svg>
+              </div>
+            </article>
+            <article class="panel rec-summary">
+              <div class="panel-header"><div><h3>AI recommendations</h3><p>Weather-sensitive advice for the next 24 hours.</p></div></div>
+              <div class="recommendation-list compact">
+                <div class="rec-card high"><div class="rec-head"><strong>Irrigate Today</strong><span class="badge danger">High</span></div><p>Use short-cycle irrigation before the late-afternoon humidity spike.</p></div>
+                <div class="rec-card medium"><div class="rec-head"><strong>Delay Harvest</strong><span class="badge warn">Medium</span></div><p>Shift the coffee harvest to avoid rain-induced processing loss.</p></div>
+                <div class="rec-card low"><div class="rec-head"><strong>Spraying Not Recommended</strong><span class="badge success">Low</span></div><p>Wind gusts may exceed safe drift thresholds after 3 PM.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="flood">
+          <div class="module-layout flood-layout">
+            <article class="panel flood-map-panel">
+              <div class="panel-header"><div><h3>Flood & monsoon advisory map</h3><p>Heatmap, river status, and village risk layers.</p></div><button class="text-btn">Safe route</button></div>
+              <div class="flood-map">
+                <div class="heat-layer"></div>
+                <div class="river-layer"></div>
+                <div class="flood-zone zone-a"></div>
+                <div class="flood-zone zone-b"></div>
+                <div class="village-pin vp1"></div>
+                <div class="village-pin vp2"></div>
+              </div>
+            </article>
+            <aside class="panel flood-stats">
+              <h3>Risk indicators</h3>
+              <div class="radial-list">
+                <div class="radial-card"><strong>Flood probability</strong><span>72%</span></div>
+                <div class="radial-card"><strong>Rainfall forecast</strong><span>118 mm</span></div>
+                <div class="radial-card"><strong>Water level</strong><span>Critical</span></div>
+                <div class="radial-card"><strong>Evacuation</strong><span>Recommended</span></div>
+                <div class="radial-card"><strong>Risk score</strong><span>86/100</span></div>
+              </div>
+              <div class="button-stack">
+                <button class="primary-btn">Notify Me</button>
+                <button class="secondary-btn">Emergency Contacts</button>
+                <button class="secondary-btn">Download Advisory</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="risk">
+          <div class="module-layout three-col">
+            <article class="panel">
+              <div class="panel-header"><div><h3>Overall risk score</h3><p>Financial, weather, market, disease, and operational risks.</p></div><button class="text-btn">Risk simulation</button></div>
+              <div class="risk-ring-wrap">
+                <div class="score-ring large">
+                  <svg viewBox="0 0 160 160" class="radial">
+                    <circle cx="80" cy="80" r="60"></circle>
+                    <circle cx="80" cy="80" r="60" class="progress"></circle>
+                  </svg>
+                  <div class="ring-value"><strong>63</strong><span>Risk Score</span></div>
+                </div>
+                <div class="risk-legend">
+                  <span>Financial <strong>42</strong></span>
+                  <span>Weather <strong>88</strong></span>
+                  <span>Market <strong>55</strong></span>
+                  <span>Disease <strong>36</strong></span>
+                  <span>Operational <strong>47</strong></span>
+                </div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h3>Risk charts</h3><p>Radar, timeline, and prediction layers.</p></div><button class="text-btn">Export PDF</button></div>
+              <div class="chart-grid risk-charts">
+                <svg class="chart chart-radar" id="riskRadar" viewBox="0 0 320 160"></svg>
+                <svg class="chart chart-bar" id="incomeChart" viewBox="0 0 320 160"></svg>
+                <svg class="chart chart-area" id="expenseChart" viewBox="0 0 320 160"></svg>
+              </div>
+            </article>
+            <aside class="panel">
+              <h3>Recommendation</h3>
+              <div class="advice-card">
+                <div class="advice-top"><strong>Purchase crop insurance top-up</strong><span class="badge warn">Priority</span></div>
+                <p>Monsoon volatility raises the cost-to-risk ratio. Bundle weather cover with the next seasonal policy review.</p>
+                <div class="rec-actions"><button>View Details</button><button>Apply Now</button><button class="accent">Simulate</button></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="wildlife">
+          <div class="module-layout wildlife-layout">
+            <article class="panel live-feed">
+              <div class="panel-header"><div><h3>Live camera feed</h3><p>Upload, detect, and alert in real time.</p></div><button class="text-btn">Upload video</button></div>
+              <div class="camera-window">
+                <div class="camera-overlay"></div>
+                <div class="camera-status">Camera online</div>
+              </div>
+              <div class="button-stack inline">
+                <button class="primary-btn">Start Detection</button>
+                <button class="secondary-btn">Stop Detection</button>
+                <button class="secondary-btn">Play Alarm</button>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h3>Detection panel</h3><p>Animal, confidence, location, and threat level.</p></div><button class="text-btn">Save recording</button></div>
+              <div class="table-like">
+                <div><span>Detected animal</span><strong>Elephant herd</strong></div>
+                <div><span>Confidence</span><strong>94%</strong></div>
+                <div><span>Time</span><strong>06:41 PM</strong></div>
+                <div><span>Location</span><strong>North boundary</strong></div>
+                <div><span>Threat level</span><strong>Severe</strong></div>
+              </div>
+              <button class="primary-btn full">Alert Forest Department</button>
+            </article>
+            <aside class="panel">
+              <h3>History</h3>
+              <div class="task-stack dense">
+                <div class="task-item"><span class="task-date">Today</span><div><strong>Elephant route detected</strong><p>Near fence line and irrigation canal.</p></div></div>
+                <div class="task-item"><span class="task-date">Yesterday</span><div><strong>Wild boar spotted</strong><p>Moved away after alarm escalation.</p></div></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="schemes">
+          <div class="module-layout three-col">
+            <aside class="panel">
+              <h3>Farmer profile search</h3>
+              <div class="stack-form">
+                <label>Land size<input value="12.4 acres" /></label>
+                <label>Income<input value="₹4.2 lakh/year" /></label>
+                <label>Crop<input value="Pepper, Coffee" /></label>
+                <label>State<input value="Kerala" /></label>
+                <label>District<input value="Wayanad" /></label>
+              </div>
+            </aside>
+            <article class="panel">
+              <div class="panel-header"><div><h3>Government scheme recommender</h3><p>Personalized eligibility and document checklist.</p></div><button class="text-btn">Bookmark</button></div>
+              <div class="scheme-list">
+                <div class="scheme-card"><strong>Micro Irrigation Subsidy</strong><p>Eligible for drip upgrade across 8.2 acres.</p><span>Documents: land record, ID proof, bank passbook</span><div class="rec-actions"><button>View Details</button><button>Apply Now</button></div></div>
+                <div class="scheme-card"><strong>Weather-Based Insurance</strong><p>Partially eligible pending last season claim review.</p><span>Documents: crop history, rainfall logs, claim history</span><div class="rec-actions"><button>View Details</button><button>Apply Now</button></div></div>
+                <div class="scheme-card"><strong>Organic Spice Export Support</strong><p>Eligible with certification upload and pack house proof.</p><span>Deadline: 18 Aug 2026</span><div class="rec-actions"><button>View Details</button><button>Apply Now</button></div></div>
+              </div>
+            </article>
+            <aside class="panel">
+              <h3>Eligibility checker</h3>
+              <div class="progress-box">
+                <div class="progress-row"><span>Eligible</span><strong>68%</strong></div>
+                <div class="progress-bar"><span style="width:68%"></span></div>
+                <div class="progress-row"><span>Partially eligible</span><strong>22%</strong></div>
+                <div class="progress-bar"><span style="width:22%"></span></div>
+                <div class="progress-row"><span>Not eligible</span><strong>10%</strong></div>
+                <div class="progress-bar"><span style="width:10%"></span></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="equipment">
+          <div class="module-layout equipment-layout">
+            <article class="panel">
+              <div class="panel-header"><div><h3>Equipment rental search</h3><p>Airbnb-style equipment booking for local farm tools.</p></div><button class="text-btn">Compare</button></div>
+              <div class="equipment-grid">
+                <div class="equip-card"><div class="equip-img"></div><strong>Power Sprayer</strong><span>Owner: Suresh • 2.1 km</span><div class="equip-meta">₹700/day • 4.9 rating</div><div class="rec-actions"><button>Rent Now</button><button>Wishlist</button></div></div>
+                <div class="equip-card"><div class="equip-img"></div><strong>Scouting Drone</strong><span>Owner: Anitha • 4.8 km</span><div class="equip-meta">₹1,800/day • Insurance included</div><div class="rec-actions"><button>Rent Now</button><button>Contact Owner</button></div></div>
+                <div class="equip-card"><div class="equip-img"></div><strong>Mini Tiller</strong><span>Owner: Balan • 1.4 km</span><div class="equip-meta">₹1,100/day • Available tomorrow</div><div class="rec-actions"><button>Rent Now</button><button>Wishlist</button></div></div>
+              </div>
+            </article>
+            <aside class="panel">
+              <h3>Owner dashboard</h3>
+              <div class="task-stack dense">
+                <div class="task-item"><span class="task-date">Bookings</span><div><strong>12 active</strong><p>Next pickup at 8:00 AM.</p></div></div>
+                <div class="task-item"><span class="task-date">Revenue</span><div><strong>₹42,800</strong><p>This season so far.</p></div></div>
+                <div class="task-item"><span class="task-date">Messages</span><div><strong>6 unread</strong><p>Availability and pricing requests.</p></div></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="forum">
+          <div class="module-layout forum-layout">
+            <article class="panel">
+              <div class="panel-header"><div><h3>Community feed</h3><p>Questions, success stories, expert advice, photos, and videos.</p></div><button class="text-btn">Create post</button></div>
+              <div class="post-card">
+                <div class="post-top"><div class="avatar small">AR</div><strong>Anil Raj</strong><span>2h ago</span></div>
+                <p>Does anyone have an organic method for mealybug control in pepper during heavy humidity?</p>
+                <div class="post-actions"><button>Like</button><button>Comment</button><button>Share</button><button>Bookmark</button></div>
+              </div>
+              <div class="post-card">
+                <div class="post-top"><div class="avatar small">SP</div><strong>Spice Expert</strong><span>5h ago</span></div>
+                <p>Try neem oil at dusk and monitor trap counts for 72 hours. I’ve summarized the latest protocol in the AI assistant.</p>
+                <div class="post-actions"><button>Like</button><button>Comment</button><button>Share</button><button>Bookmark</button></div>
+              </div>
+            </article>
+            <aside class="panel">
+              <h3>AI assistant</h3>
+              <div class="assistant-box">
+                <button class="secondary-btn full" data-action="open-chat">Suggest answer</button>
+                <button class="secondary-btn full" data-action="open-chat">Summarize discussion</button>
+                <button class="secondary-btn full" data-action="open-chat">Translate to Malayalam</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="news">
+          <div class="module-layout news-layout">
+            <article class="panel">
+              <div class="panel-header"><div><h3>Agriculture news feed</h3><p>Government, weather, market, technology, disease, exports.</p></div><button class="text-btn">Filters</button></div>
+              <div class="news-grid">
+                <div class="news-card"><div class="news-thumb"></div><strong>Rain alert expands across spice belt</strong><p>IMD updates point to a wet spell through the weekend.</p><div class="post-actions"><button>Read More</button><button>Bookmark</button></div></div>
+                <div class="news-card"><div class="news-thumb"></div><strong>Export demand rises for premium cardamom</strong><p>Trade buyers are seeking graded supply from south Indian farms.</p><div class="post-actions"><button>Read More</button><button>Bookmark</button></div></div>
+                <div class="news-card"><div class="news-thumb"></div><strong>New disease-resistant coffee variety trial</strong><p>Research teams report early resilience against common leaf rust.</p><div class="post-actions"><button>Read More</button><button>Bookmark</button></div></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="profile">
+          <div class="module-layout three-col">
+            <article class="panel profile-card">
+              <div class="profile-header">
+                <div class="avatar large">KS</div>
+                <div>
+                  <h3>Krishna S.</h3>
+                  <p>Spice plantation farmer • 12.4 acres • Wayanad</p>
+                </div>
+              </div>
+              <div class="profile-grid">
+                <div><span>Plantation type</span><strong>Pepper, Coffee, Cardamom</strong></div>
+                <div><span>Experience</span><strong>14 years</strong></div>
+                <div><span>Education</span><strong>Diploma in Agriculture</strong></div>
+                <div><span>Preferred language</span><strong>Malayalam</strong></div>
+                <div><span>Bank details</span><strong>Linked and verified</strong></div>
+                <div><span>Insurance</span><strong>Active</strong></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>Settings</h3>
+              <div class="settings-list">
+                <div class="setting-row"><span>Notifications</span><button class="toggle on"></button></div>
+                <div class="setting-row"><span>Privacy</span><button class="toggle on"></button></div>
+                <div class="setting-row"><span>Security</span><button class="toggle"></button></div>
+                <div class="setting-row"><span>Connected sensors</span><button class="text-btn">Manage</button></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>Profile actions</h3>
+              <div class="button-stack">
+                <button class="primary-btn">Edit Profile</button>
+                <button class="secondary-btn">Export Data</button>
+                <button class="secondary-btn">Backup</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="notifications">
+          <article class="panel full-panel">
+            <div class="panel-header"><div><h3>Notifications</h3><p>Weather, government, flood, equipment, wildlife, and AI advice.</p></div><button class="text-btn">Mark all read</button></div>
+            <div class="timeline">
+              <div class="timeline-item"><span class="timeline-dot danger"></span><div><strong>Heavy rain incoming</strong><p>Tomorrow 2 PM to 7 PM. Drain channels should be cleared.</p></div><span>New</span></div>
+              <div class="timeline-item"><span class="timeline-dot warn"></span><div><strong>Government subsidy eligible</strong><p>Micro irrigation reimbursement is ready for document upload.</p></div><span>Today</span></div>
+              <div class="timeline-item"><span class="timeline-dot success"></span><div><strong>Equipment booking confirmed</strong><p>Power sprayer reserved for Jul 16, 8:00 AM.</p></div><span>Yesterday</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" data-view-panel="settings">
+          <div class="module-layout three-col">
+            <article class="panel">
+              <h3>General settings</h3>
+              <div class="settings-list">
+                <div class="setting-row"><span>Language</span><button class="text-btn">Malayalam</button></div>
+                <div class="setting-row"><span>Theme</span><button class="text-btn" id="themeToggleInline">Dark mode</button></div>
+                <div class="setting-row"><span>API keys</span><button class="text-btn">Manage</button></div>
+                <div class="setting-row"><span>Export data</span><button class="text-btn">Download</button></div>
+                <div class="setting-row"><span>Restore backup</span><button class="text-btn">Restore</button></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>Connected sensors</h3>
+              <div class="sensor-list">
+                <div class="sensor-card"><strong>Soil moisture</strong><span>Online</span></div>
+                <div class="sensor-card"><strong>Weather station</strong><span>Online</span></div>
+                <div class="sensor-card"><strong>Flood gauge</strong><span>Online</span></div>
+                <div class="sensor-card"><strong>Camera trap</strong><span>Online</span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h3>Accessibility</h3>
+              <div class="settings-list">
+                <div class="setting-row"><span>High contrast mode</span><button class="toggle"></button></div>
+                <div class="setting-row"><span>Adjust font size</span><button class="text-btn">A+</button></div>
+                <div class="setting-row"><span>Screen reader support</span><button class="toggle on"></button></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="fab" id="chatFab" aria-label="Open AI chat assistant">
+      <span class="material-symbols-outlined">smart_toy</span>
+    </button>
+
+    <div class="overlay hidden" id="overlay"></div>
+    <div class="chat-drawer hidden" id="chatDrawer" role="dialog" aria-modal="true" aria-label="AI Assistant">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">AI Assistant</p>
+          <h3>KrishiMitra Copilot</h3>
+        </div>
+        <button class="icon-btn" id="closeChat" aria-label="Close assistant"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="chat-history">
+        <div class="chat-bubble bot">Ask about weather, disease diagnosis, subsidy eligibility, equipment, or farm reports.</div>
+        <div class="chat-bubble user">Should I irrigate pepper today?</div>
+        <div class="chat-bubble bot">Yes. Soil moisture is trending low in Plot C. I recommend a short drip cycle before 4 PM.</div>
+      </div>
+      <div class="prompt-row">
+        <button class="prompt">Diagnose leaf disease</button>
+        <button class="prompt">Find subsidy</button>
+        <button class="prompt">Book equipment</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" placeholder="Type your farming question..." />
+        <button class="primary-btn">Send</button>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
